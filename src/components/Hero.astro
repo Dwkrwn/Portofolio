@@ -48,9 +48,9 @@ const {
       </div>
     </div>
 
-    <div class="relative hidden justify-center md:col-span-5 md:flex md:justify-end">
+    <div class="relative flex justify-center md:col-span-5 md:justify-end">
       <div
-        class="pointer-events-none absolute top-1/2 right-[-16px] -z-10 h-80 w-80 -translate-y-1/2 rounded-full border border-primary/20"
+        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/20 sm:h-80 sm:w-80 md:left-auto md:right-[-16px] md:translate-x-0"
         aria-hidden="true"
       >
         <div
@@ -60,16 +60,33 @@ const {
       </div>
 
       <div
-        class="relative h-[340px] w-[270px] overflow-hidden rounded-[28px] border border-neutral/25 shadow-2xl"
+        class="relative rounded-[32px] border border-neutral/30 bg-surface/85 p-2.5 shadow-2xl backdrop-blur-sm"
       >
-        <Image
-          class="h-full w-full object-cover object-top"
-          src={avatar}
-          width="540"
-          height="680"
-          alt={`Foto ${name}`}
-          priority
-        />
+        <div
+          class="relative h-80 w-64 overflow-hidden rounded-[22px] border border-neutral/20 sm:h-[340px] sm:w-[270px]"
+        >
+          <span
+            class="absolute top-3 left-3 z-10 inline-flex items-center gap-2 rounded-full border border-[#fff]/15 bg-[#0e141b]/80 px-3 py-1.5 text-xs font-medium text-[#f8fafc] shadow-md backdrop-blur-md"
+          >
+            <span class="relative flex h-2 w-2">
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"
+              ></span>
+            </span>
+            Open For Work
+          </span>
+          <Image
+            class="h-full w-full object-cover object-top"
+            src={avatar}
+            width="540"
+            height="680"
+            alt={`Foto ${name}`}
+            priority
+          />
+        </div>
       </div>
     </div>
   </div>
