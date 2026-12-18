@@ -1,35 +1,37 @@
-# AstroZen - Personal Portfolio Website
+# Portofolio — Muhammad Dwi Kurniawan (Dwkrwn)
 
-AstroZen is a minimalist, accessible and responsive portfolio template for your personal portfolio website. It is built with Astro and TailwindCSS.
+Website portofolio pribadi **Muhammad Dwi Kurniawan**, seorang **Full-Stack Web & Mobile (Android) Developer** yang berbasis di Surabaya, Indonesia. Dibangun menggunakan **Astro**, **TypeScript**, dan **Tailwind CSS**.
 
-![zen-og](https://github.com/user-attachments/assets/7a72aaae-6652-4cd0-becc-8e6a3c224993)
+## ✨ Fitur Utama
 
-> [!NOTE]
-> The information contained in this template, including names, images, and content, is entirely fictitious and is intended solely to give the design a realistic appearance. Any coincidence with real-life people, events, or situations is purely coincidental. It is recommended that you replace this information with your own information.
+- **Hero & Profil Interaktif** — Tampilan responsif untuk desktop dan mobile dengan dekorasi latar belakang geometris.
+- **Mode Gelap & Terang (Dark / Light Theme)** — Pergantian tema mulus dengan penyimpanan preferensi otomatis di browser.
+- **Navigasi & Auto-Scroll Halus** — Header *sticky* dengan tombol **Home** untuk kembali ke atas halaman secara halus.
+- **Pengalaman Magang** — Daftar pengalaman magang lengkap dengan profil dan bidang industri perusahaan.
+- **Proyek Unggulan (Website & Android)** — Pemisahan kategori **Proyek Website** dan **Proyek Mobile (Android)** dilengkapi filter kategori, kartu bertumpuk *sticky*, badge teknologi, serta modal detail proyek.
+- **Tentang Saya & Formulir Kontak** — Profil singkat berdasarkan CV serta formulir hubungi saya dengan akses cepat ke **Email** dan **WhatsApp**.
 
-## 🔥 Features
+## 🛠️ Teknologi
 
-- [x] Minimalist design. clean and simple
-- [x] Mobile-first responsive layout
-- [x] SEO-friendly and accessible
-- [x] Easy to customize with a single configuration file
+- [Astro](https://astro.build/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
 
-## ✅ Lighthouse Score
+## 🚀 Menjalankan Secara Lokal
 
-![performance](https://github.com/user-attachments/assets/4f95e2ca-03f9-4996-9e34-dcd179194c58)
+| Perintah | Keterangan |
+| :-- | :-- |
+| `npm install` | Menginstal seluruh dependensi proyek |
+| `npm run dev` | Menjalankan server pengembangan lokal di `localhost:4321` |
+| `npm run build` | Memeriksa tipe (`astro check`) dan membangun hasil produksi ke `./dist/` |
+| `npm run preview` | Melihat pratinjau hasil build secara lokal sebelum deploy |
 
-## 🚀 Getting Started
+## 📬 Kontak
 
-Clone this repository to your local machine using Git.
+- **Nama:** Muhammad Dwi Kurniawan (Dwkrwn)
+- **Email:** [mdwikurniawan160126@gmail.com](mailto:mdwikurniawan160126@gmail.com)
+- **WhatsApp:** [+62 877-8521-6067](https://wa.me/6287785216067)
 
-```scheme
-git clone https://github.com/immois/astro-zen.git
-cd astro-zen
-```
+## 📄 Lisensi
 
-| Command        | Action                                       |
-| :------------- | :------------------------------------------- |
-| `pnpm install` | Installs dependencies                        |
-| `pnpm dev`     | Starts local dev server at `localhost:4321`  |
-| `pnpm build`   | Build your production site to `./dist/`      |
-| `pnpm preview` | Preview your build locally, before deploying |
+Proyek ini dirilis di bawah **MIT License**. Lihat berkas [LICENSE](./LICENSE) untuk detail lengkap.
