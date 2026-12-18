@@ -88,6 +88,10 @@
   border-color: var(--bg-ring-accent);
 }
 
+:root:not([data-theme="light"]) .skill-icon-invert {
+  filter: invert(1) brightness(1.1);
+}
+
 :root .icon-sun,
 :root[data-theme="dark"] .icon-sun {
   display: block;

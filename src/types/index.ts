@@ -16,6 +16,12 @@ export interface SiteContent {
   contact: ContactProps;
 }
 
+export interface SkillItem {
+  name: string;
+  icon: string;
+  invertInDark?: boolean;
+}
+
 export interface HeroProps {
   greetingPrefix?: string;
   greetingSuffix?: string;
@@ -24,6 +30,7 @@ export interface HeroProps {
   summary: string;
   email: string;
   avatar?: string;
+  skills?: SkillItem[];
 }
 
 export interface ExperienceProps {

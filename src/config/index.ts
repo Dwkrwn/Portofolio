@@ -31,6 +31,23 @@ export const SITE_CONTENT: SiteContent = {
     summary:
       "Saya adalah seorang Full-Stack Web & Mobile Developer yang berdedikasi dengan keahlian kuat di bidang Front-End, Back-End, serta pengembangan aplikasi Android. Saya membangun aplikasi web dan Android yang berkualitas tinggi, responsif, dan scalable menggunakan teknologi modern untuk menghadirkan pengalaman pengguna yang optimal.",
     email: "mdwikurniawan160126@gmail.com",
+    skills: [
+      { name: "Vue.js", icon: "/icon_skills/vue-js.png" },
+      { name: "JavaScript", icon: "/icon_skills/javascript.png" },
+      { name: "Laravel", icon: "/icon_skills/laravel.png" },
+      { name: "PHP", icon: "/icon_skills/php.png" },
+      {
+        name: "Express.js",
+        icon: "/icon_skills/express-js.png",
+        invertInDark: true,
+      },
+      { name: "Flutter", icon: "/icon_skills/flutter.png" },
+      { name: "Dart", icon: "/icon_skills/dart.png" },
+      { name: "Git", icon: "/icon_skills/git.png" },
+      { name: "GitHub", icon: "/icon_skills/github.png", invertInDark: true },
+      { name: "VS Code", icon: "/icon_skills/visual-studio-code.png" },
+      { name: "Antigravity", icon: "/icon_skills/antigravity-logo.png" },
+    ],
   },
   experience: [
     {
@@ -99,9 +116,9 @@ export const SITE_CONTENT: SiteContent = {
   ],
   about: {
     description: `
-      Hai, saya Muhammad Dwi Kurniawan, mahasiswa Teknik Informatika di Universitas 17 Agustus 1945 Surabaya dengan latar belakang pendidikan SMK Wachid Hasyim jurusan Multimedia. Saya memadukan keterampilan teknis kreatif—termasuk desain grafis menggunakan Canva dan Photoshop—dengan logika pemrograman, manajemen proyek, pemecahan masalah teknis, serta kerja sama tim.
+      Hai, saya Muhammad Dwi Kurniawan, seorang Software Developer yang berfokus pada pengembangan aplikasi web (Full-Stack) dan mobile Android, sekaligus mahasiswa Teknik Informatika di Universitas 17 Agustus 1945 Surabaya. Berbekal latar belakang pendidikan jurusan Multimedia saat SMK di SMK Wachid Hasyim, saya terbiasa memadukan kepekaan desain visual dengan logika pemrograman yang terstruktur.
 
-      Selain di bidang teknologi dan multimedia, saya juga berpengalaman dalam operasional logistik dan administrasi serta mahir mengoperasikan perangkat lunak produktivitas seperti Microsoft Word dan Microsoft Excel (input data, formula dasar, dan pengolahan tabel) untuk mendukung efisiensi kerja. Dengan disiplin tinggi, saya terus bersemangat untuk berkembang di bidang teknologi dan administrasi.
+      Pengalaman di bidang desain grafis (Canva dan Photoshop) membantu saya merancang antarmuka yang rapi dan nyaman digunakan, sementara pengalaman sebagai Software Developer mengasah kemampuan saya dalam membangun aplikasi web maupun Android yang responsif, skalabel, dan siap mendukung kebutuhan bisnis nyata—didukung manajemen proyek, pemecahan masalah teknis, serta kerja sama tim.
     `,
     image: "/dwi-big.png",
   },
