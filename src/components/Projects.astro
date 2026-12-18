@@ -8,52 +8,631 @@ interface Props {
 }
 
 const { projects } = Astro.props;
+
+const websiteProjects = projects.filter(
+  (project) => project.category === "website",
+);
+const mobileProjects = projects.filter(
+  (project) => project.category === "mobile",
+);
 ---
 
-<Section text="Featured Projects" href="projects">
-  {
-    projects.map(({ name, summary, image, linkPreview, linkSource }, index) => {
-      const top = 98 + index * 40;
-      return (
-        <div
-          style={`top: ${top}px;`}
-          class="sticky mb-12 rounded-2xl border border-neutral/20 bg-black"
-        >
-          <div class="bg-difu relative z-1 grid h-145 w-full grid-rows-2 rounded-2xl bg-[#1c232d]/85 before:absolute before:inset-0 before:z-[-1] before:rounded-2xl before:bg-[url(/raja.png)] before:bg-size-[128px] before:bg-repeat before:opacity-5 before:content-[''] sm:grid-cols-2 sm:grid-rows-1 md:h-96">
-            <div class="px-6 pt-12">
-              <h3 class="mb-5 font-serif text-3xl font-medium text-primary">
-                {name}
-              </h3>
-              <p class="text-base text-neutral">{summary}</p>
-              <div class="flex gap-5 pt-10 text-white">
-                <a
-                  href={linkSource}
-                  target="_blank"
-                  class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
-                >
-                  Source
-                </a>
-                <a
-                  href={linkPreview}
-                  target="_blank"
-                  class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
-                >
-                  Preview
-                </a>
-              </div>
-            </div>
-            <div class="flex items-end justify-end overflow-hidden">
-              <Image
-                class="h-full w-[95%] rounded-ss-xl rounded-ee-2xl object-none object-top-left sm:h-[85%] sm:w-full"
-                src={image}
-                alt={name}
-                width="736"
-                height="483"
-              />
-            </div>
+<Section text="Proyek Unggulan" href="projects">
+  <div
+    class="mb-10 flex flex-wrap items-center gap-2.5"
+    role="tablist"
+    aria-label="Filter kategori proyek"
+  >
+    <button
+      type="button"
+      role="tab"
+      aria-selected="true"
+      data-project-filter="all"
+      class="project-filter-btn inline-flex items-center gap-2 rounded-full border border-primary bg-primary px-5 py-2.5 text-sm font-medium text-[#fff] transition-all duration-200 active:scale-95"
+    >
+      Semua
+      <span class="rounded-full bg-[#fff]/20 px-2 py-0.5 text-xs">
+        {projects.length}
+      </span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-project-filter="website"
+      class="project-filter-btn inline-flex items-center gap-2 rounded-full border border-neutral/30 bg-surface/60 px-5 py-2.5 text-sm font-medium text-neutral transition-all duration-200 hover:border-primary hover:text-white active:scale-95"
+    >
+      <svg
+        class="h-4 w-4"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      Website
+      <span class="rounded-full bg-neutral/15 px-2 py-0.5 text-xs">
+        {websiteProjects.length}
+      </span>
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-project-filter="mobile"
+      class="project-filter-btn inline-flex items-center gap-2 rounded-full border border-neutral/30 bg-surface/60 px-5 py-2.5 text-sm font-medium text-neutral transition-all duration-200 hover:border-primary hover:text-white active:scale-95"
+    >
+      <svg
+        class="h-4 w-4"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+        <path d="M12 18h.01"></path>
+      </svg>
+      Mobile
+      <span class="rounded-full bg-neutral/15 px-2 py-0.5 text-xs">
+        {mobileProjects.length}
+      </span>
+    </button>
+  </div>
+
+  <div class="space-y-16">
+    <!-- Grup Proyek Website -->
+    <div data-project-group="website">
+      <div
+        class="mb-8 flex items-center justify-between border-b border-neutral/20 pb-3"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary"
+          >
+            <svg
+              class="h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+              <path d="M8 21h8M12 17v4"></path>
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-white">
+              Proyek Website
+            </h3>
+            <p class="text-xs text-neutral">
+              Aplikasi web &amp; sistem berbasis browser
+            </p>
           </div>
         </div>
-      );
-    })
-  }
+        <span
+          class="rounded-full border border-neutral/25 px-3 py-1 text-xs font-medium text-neutral"
+        >
+          {websiteProjects.length} Proyek
+        </span>
+      </div>
+
+      <div class="relative">
+        {
+          websiteProjects.map(
+            (
+              { name, summary, image, techStack, linkPreview, linkSource },
+              index,
+            ) => {
+              const top = 98 + index * 40;
+              const isLongSummary = summary.length > 150;
+              return (
+                <div
+                  style={`top: ${top}px;`}
+                  class="sticky mb-12 rounded-2xl border border-neutral/20 bg-black"
+                >
+                  <div class="bg-difu relative z-1 grid h-145 w-full grid-rows-2 rounded-2xl bg-surface/85 before:absolute before:inset-0 before:z-[-1] before:rounded-2xl before:bg-[url(/raja.png)] before:bg-size-[128px] before:bg-repeat before:opacity-5 before:content-[''] sm:grid-cols-2 sm:grid-rows-1 md:h-96">
+                    <div class="flex flex-col justify-between overflow-hidden px-6 py-8 sm:pt-10 sm:pb-8">
+                      <div>
+                        <h4 class="mb-3 font-serif text-2xl font-medium text-primary sm:text-3xl">
+                          {name}
+                        </h4>
+                        <p class="line-clamp-4 text-sm leading-relaxed text-neutral sm:text-base">
+                          {summary}
+                        </p>
+                        {isLongSummary && (
+                          <button
+                            type="button"
+                            class="project-detail-trigger mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary transition-opacity hover:underline"
+                            data-name={name}
+                            data-category="Website"
+                            data-summary={summary}
+                            data-image={image ?? ""}
+                            data-tech={JSON.stringify(techStack ?? [])}
+                            data-source={linkSource ?? ""}
+                            data-preview={linkPreview ?? ""}
+                          >
+                            Baca selengkapnya &rarr;
+                          </button>
+                        )}
+                      </div>
+
+                      <div class="space-y-3 pt-4">
+                        {techStack && techStack.length > 0 && (
+                          <ul class="flex flex-wrap gap-1.5">
+                            {techStack.map((tech) => (
+                              <li class="rounded-full border border-neutral/20 bg-black/50 px-2.5 py-0.5 text-xs text-neutral">
+                                {tech}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {(linkSource || linkPreview) && (
+                          <div class="flex gap-5 text-sm text-white">
+                            {linkSource && (
+                              <a
+                                href={linkSource}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+                              >
+                                Sumber
+                              </a>
+                            )}
+                            {linkPreview && (
+                              <a
+                                href={linkPreview}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+                              >
+                                Pratinjau
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div class="flex items-end justify-end overflow-hidden">
+                      {image ? (
+                        <Image
+                          class="h-full w-[95%] rounded-ss-xl rounded-ee-2xl object-cover object-top-left sm:h-[85%] sm:w-full"
+                          src={image}
+                          alt={name}
+                          width="736"
+                          height="483"
+                        />
+                      ) : (
+                        <div class="flex h-full w-[95%] flex-col items-center justify-center gap-2 rounded-ss-xl rounded-ee-2xl border-t border-l border-neutral/20 bg-black/40 p-4 text-center text-neutral/70 sm:h-[85%] sm:w-full">
+                          <svg
+                            class="h-8 w-8 text-primary/70"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect width="20" height="14" x="2" y="3" rx="2" />
+                            <path d="M8 21h8M12 17v4" />
+                          </svg>
+                          <span class="text-xs font-medium">
+                            Pratinjau Website
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            },
+          )
+        }
+      </div>
+    </div>
+
+    <!-- Grup Proyek Mobile -->
+    <div data-project-group="mobile">
+      <div
+        class="mb-8 flex items-center justify-between border-b border-neutral/20 pb-3"
+      >
+        <div class="flex items-center gap-3">
+          <span
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary"
+          >
+            <svg
+              class="h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+              <path d="M12 18h.01"></path>
+            </svg>
+          </span>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-white">
+              Proyek Mobile
+            </h3>
+            <p class="text-xs text-neutral">
+              Aplikasi mobile berbasis Android
+            </p>
+          </div>
+        </div>
+        <span
+          class="rounded-full border border-neutral/25 px-3 py-1 text-xs font-medium text-neutral"
+        >
+          {mobileProjects.length} Proyek
+        </span>
+      </div>
+
+      <div class="relative">
+        {
+          mobileProjects.map(
+            (
+              { name, summary, image, techStack, linkPreview, linkSource },
+              index,
+            ) => {
+              const top = 98 + index * 40;
+              const isLongSummary = summary.length > 150;
+              return (
+                <div
+                  style={`top: ${top}px;`}
+                  class="sticky mb-12 rounded-2xl border border-neutral/20 bg-black"
+                >
+                  <div class="bg-difu relative z-1 grid h-145 w-full grid-rows-2 rounded-2xl bg-surface/85 before:absolute before:inset-0 before:z-[-1] before:rounded-2xl before:bg-[url(/raja.png)] before:bg-size-[128px] before:bg-repeat before:opacity-5 before:content-[''] sm:grid-cols-2 sm:grid-rows-1 md:h-96">
+                    <div class="flex flex-col justify-between overflow-hidden px-6 py-8 sm:pt-10 sm:pb-8">
+                      <div>
+                        <h4 class="mb-3 font-serif text-2xl font-medium text-primary sm:text-3xl">
+                          {name}
+                        </h4>
+                        <p class="line-clamp-4 text-sm leading-relaxed text-neutral sm:text-base">
+                          {summary}
+                        </p>
+                        {isLongSummary && (
+                          <button
+                            type="button"
+                            class="project-detail-trigger mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary transition-opacity hover:underline"
+                            data-name={name}
+                            data-category="Android App"
+                            data-summary={summary}
+                            data-image={image ?? ""}
+                            data-tech={JSON.stringify(techStack ?? [])}
+                            data-source={linkSource ?? ""}
+                            data-preview={linkPreview ?? ""}
+                          >
+                            Baca selengkapnya &rarr;
+                          </button>
+                        )}
+                      </div>
+
+                      <div class="space-y-3 pt-4">
+                        {techStack && techStack.length > 0 && (
+                          <ul class="flex flex-wrap gap-1.5">
+                            {techStack.map((tech) => (
+                              <li class="rounded-full border border-neutral/20 bg-black/50 px-2.5 py-0.5 text-xs text-neutral">
+                                {tech}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {(linkSource || linkPreview) && (
+                          <div class="flex gap-5 text-sm text-white">
+                            {linkSource && (
+                              <a
+                                href={linkSource}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+                              >
+                                Sumber
+                              </a>
+                            )}
+                            {linkPreview && (
+                              <a
+                                href={linkPreview}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+                              >
+                                Pratinjau
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div class="flex items-end justify-end overflow-hidden">
+                      {image ? (
+                        <Image
+                          class="h-full w-[95%] rounded-ss-xl rounded-ee-2xl object-cover object-top sm:h-[85%] sm:w-full"
+                          src={image}
+                          alt={name}
+                          width="736"
+                          height="483"
+                        />
+                      ) : (
+                        <div class="flex h-full w-[95%] flex-col items-center justify-center gap-2 rounded-ss-xl rounded-ee-2xl border-t border-l border-neutral/20 bg-black/40 p-4 text-center text-neutral/70 sm:h-[85%] sm:w-full">
+                          <svg
+                            class="h-8 w-8 text-primary/70"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect
+                              width="14"
+                              height="20"
+                              x="5"
+                              y="2"
+                              rx="2"
+                              ry="2"
+                            />
+                            <path d="M12 18h.01" />
+                          </svg>
+                          <span class="text-xs font-medium">
+                            Pratinjau Android
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            },
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Proyek -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="project-modal-title"
+  >
+    <div
+      class="menu-drop relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-neutral/25 bg-black p-6 shadow-2xl sm:p-7"
+    >
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <span
+            id="project-modal-category"
+            class="mb-2 inline-block rounded-full border border-primary/25 bg-primary/15 px-3 py-0.5 text-xs font-medium text-primary"
+          ></span>
+          <h4
+            id="project-modal-title"
+            class="font-serif text-2xl font-semibold text-white sm:text-3xl"
+          ></h4>
+        </div>
+        <button
+          type="button"
+          id="project-modal-close"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral/30 text-neutral transition-colors hover:border-primary hover:text-white"
+          aria-label="Tutup detail proyek"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div
+        id="project-modal-image-wrap"
+        class="mb-5 hidden overflow-hidden rounded-xl border border-neutral/20 bg-surface"
+      >
+        <img
+          id="project-modal-image"
+          src=""
+          alt=""
+          class="max-h-80 w-full object-cover object-top"
+        />
+      </div>
+
+      <p
+        id="project-modal-summary"
+        class="mb-5 text-sm leading-relaxed text-neutral sm:text-base"
+      ></p>
+
+      <ul id="project-modal-tech" class="mb-5 flex flex-wrap gap-2"></ul>
+
+      <div
+        id="project-modal-links"
+        class="hidden flex-wrap gap-5 text-sm font-medium text-white"
+      ></div>
+    </div>
+  </div>
 </Section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(
+    "[data-project-filter]",
+  );
+  const projectGroups = document.querySelectorAll<HTMLElement>(
+    "[data-project-group]",
+  );
+
+  const setProjectFilter = (filter: string) => {
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.projectFilter === filter;
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.classList.toggle("border-primary", isActive);
+      btn.classList.toggle("bg-primary", isActive);
+      btn.classList.toggle("text-[#fff]", isActive);
+      btn.classList.toggle("border-neutral/30", !isActive);
+      btn.classList.toggle("bg-surface/60", !isActive);
+      btn.classList.toggle("text-neutral", !isActive);
+
+      const badge = btn.querySelector("span");
+      if (badge) {
+        badge.classList.toggle("bg-[#fff]/20", isActive);
+        badge.classList.toggle("bg-neutral/15", !isActive);
+      }
+    });
+
+    projectGroups.forEach((group) => {
+      const shouldShow =
+        filter === "all" || group.dataset.projectGroup === filter;
+      group.classList.toggle("hidden", !shouldShow);
+
+      if (shouldShow) {
+        group.classList.remove("section-arrive");
+        void group.offsetWidth;
+        group.classList.add("section-arrive");
+        const cleanup = () => group.classList.remove("section-arrive");
+        group.addEventListener("animationend", cleanup, { once: true });
+        window.setTimeout(cleanup, 520);
+      }
+    });
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.projectFilter;
+      if (filter) setProjectFilter(filter);
+    });
+  });
+
+  // Modal detail proyek
+  const modal = document.querySelector<HTMLElement>("#project-modal");
+  const modalClose = document.querySelector<HTMLButtonElement>(
+    "#project-modal-close",
+  );
+  const modalCategory = document.querySelector<HTMLElement>(
+    "#project-modal-category",
+  );
+  const modalTitle = document.querySelector<HTMLElement>("#project-modal-title");
+  const modalSummary = document.querySelector<HTMLElement>(
+    "#project-modal-summary",
+  );
+  const modalImageWrap = document.querySelector<HTMLElement>(
+    "#project-modal-image-wrap",
+  );
+  const modalImage = document.querySelector<HTMLImageElement>(
+    "#project-modal-image",
+  );
+  const modalTech = document.querySelector<HTMLUListElement>(
+    "#project-modal-tech",
+  );
+  const modalLinks = document.querySelector<HTMLElement>(
+    "#project-modal-links",
+  );
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  };
+
+  const openModal = (btn: HTMLButtonElement) => {
+    if (!modal) return;
+    const name = btn.dataset.name ?? "";
+    const category = btn.dataset.category ?? "";
+    const summary = btn.dataset.summary ?? "";
+    const image = btn.dataset.image ?? "";
+    const source = btn.dataset.source ?? "";
+    const preview = btn.dataset.preview ?? "";
+    let techList: string[] = [];
+    try {
+      techList = JSON.parse(btn.dataset.tech ?? "[]");
+    } catch {}
+
+    if (modalCategory) modalCategory.textContent = category;
+    if (modalTitle) modalTitle.textContent = name;
+    if (modalSummary) modalSummary.textContent = summary;
+
+    if (modalImageWrap && modalImage) {
+      if (image) {
+        modalImage.src = image;
+        modalImage.alt = name;
+        modalImageWrap.classList.remove("hidden");
+      } else {
+        modalImageWrap.classList.add("hidden");
+      }
+    }
+
+    if (modalTech) {
+      modalTech.innerHTML = "";
+      techList.forEach((tech) => {
+        const li = document.createElement("li");
+        li.className =
+          "rounded-full border border-neutral/20 bg-surface px-3 py-1 text-xs text-neutral";
+        li.textContent = tech;
+        modalTech.appendChild(li);
+      });
+    }
+
+    if (modalLinks) {
+      modalLinks.innerHTML = "";
+      const links: { label: string; href: string }[] = [];
+      if (source) links.push({ label: "Sumber", href: source });
+      if (preview) links.push({ label: "Pratinjau", href: preview });
+
+      if (links.length > 0) {
+        links.forEach(({ label, href }) => {
+          const a = document.createElement("a");
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className =
+            "after:relative after:-bottom-1 after:ml-1 after:content-[url(/external.svg)] hover:text-primary";
+          a.textContent = label;
+          modalLinks.appendChild(a);
+        });
+        modalLinks.classList.remove("hidden");
+        modalLinks.classList.add("flex");
+      } else {
+        modalLinks.classList.add("hidden");
+        modalLinks.classList.remove("flex");
+      }
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  };
+
+  document
+    .querySelectorAll<HTMLButtonElement>(".project-detail-trigger")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn));
+    });
+
+  modalClose?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeModal();
+  });
+</script>

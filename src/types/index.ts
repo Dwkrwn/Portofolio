@@ -13,13 +13,17 @@ export interface SiteContent {
   experience: ExperienceProps[];
   projects: ProjectProps[];
   about: AboutProps;
+  contact: ContactProps;
 }
 
 export interface HeroProps {
+  greetingPrefix?: string;
+  greetingSuffix?: string;
   name: string;
   specialty: string;
   summary: string;
   email: string;
+  avatar?: string;
 }
 
 export interface ExperienceProps {
@@ -27,13 +31,17 @@ export interface ExperienceProps {
   position: string;
   startDate: string;
   endDate: string;
-  summary: string | string[];
+  summary?: string | string[];
 }
+
+export type ProjectCategory = "website" | "mobile";
 
 export interface ProjectProps {
   name: string;
+  category: ProjectCategory;
   summary: string;
-  image: string;
+  image?: string;
+  techStack?: string[];
   linkPreview?: string;
   linkSource?: string;
 }
@@ -41,6 +49,14 @@ export interface ProjectProps {
 export interface AboutProps {
   description: string;
   image: string;
+}
+
+export interface ContactProps {
+  title: string;
+  subtitle: string;
+  description: string;
+  email: string;
+  whatsapp: string;
 }
 
 export interface HeaderProps {

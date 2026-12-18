@@ -1,23 +1,22 @@
 import type { SiteConfig, SiteContent } from "../types";
 
 export const SITE_CONFIG: SiteConfig = {
-  title: "Alejandro Múnez — Mobile & Web Developer",
-  author: "Alejandro Múnez Cuntez",
+  title: "Dwi Kurniawan — Fullstack & Mobile Developer",
+  author: "Muhammad Dwi Kurniawan",
   description:
-    "Software Engineer based in San Francisco, USA. I specialize in UI design, web and mobile application development and maintenance.",
-  lang: "en",
-  siteLogo: "/alejandro-small.jpg",
+    "Saya adalah seorang Full-Stack Web & Mobile Developer yang berdedikasi dengan keahlian kuat di bidang Front-End, Back-End, serta pengembangan aplikasi Android. Saya membangun aplikasi web dan Android yang berkualitas tinggi, responsif, dan scalable menggunakan teknologi modern untuk menghadirkan pengalaman pengguna yang optimal.",
+  lang: "id",
+  siteLogo: "/dwi-avatar.jpg",
   navLinks: [
-    { text: "Experience", href: "#experience" },
-    { text: "Projects", href: "#projects" },
-    { text: "About", href: "#about" },
+    { text: "Pengalaman", href: "#experience" },
+    { text: "Proyek", href: "#projects" },
+    { text: "Tentang", href: "#about" },
+    { text: "Kontak", href: "#contact" },
   ],
   socialLinks: [
-    { text: "Twitter", href: "https://github.com/immois/astro-zen" },
-    { text: "LinkedIn", href: "https://github.com/immois/astro-zen" },
-    { text: "Github", href: "https://github.com/immois/astro-zen" },
-    { text: "Youtube", href: "https://github.com/immois/astro-zen" },
-    { text: "Dribbble", href: "https://github.com/immois/astro-zen" },
+    { text: "LinkedIn", href: "https://linkedin.com" },
+    { text: "Github", href: "https://github.com" },
+    { text: "Instagram", href: "https://instagram.com" },
   ],
   socialImage: "/zen-og.png",
   canonicalURL: "https://astro-zen.vercel.app",
@@ -25,73 +24,93 @@ export const SITE_CONFIG: SiteConfig = {
 
 export const SITE_CONTENT: SiteContent = {
   hero: {
-    name: "Alejandro Múnez",
-    specialty: "Mobile & Web Developer",
+    greetingPrefix: "Halo!",
+    name: "Dwi Kurniawan",
+    greetingSuffix: "di sini",
+    specialty: "Fullstack & Mobile Developer",
     summary:
-      "Developer based in San Francisco, USA. I specialize in UI design, web and mobile application development and maintenance.",
-    email: "example@email.com",
+      "Saya adalah seorang Full-Stack Web & Mobile Developer yang berdedikasi dengan keahlian kuat di bidang Front-End, Back-End, serta pengembangan aplikasi Android. Saya membangun aplikasi web dan Android yang berkualitas tinggi, responsif, dan scalable menggunakan teknologi modern untuk menghadirkan pengalaman pengguna yang optimal.",
+    email: "mdwikurniawan160126@gmail.com",
   },
   experience: [
     {
-      company: "Zalmart",
-      position: "Lead Android Developer",
-      startDate: "May 2018",
-      endDate: "Sept 2020",
+      company: "PT Quantum Leap",
+      position: "Fullstack & Mobile Developer",
+      startDate: "13 Juni",
+      endDate: "Sekarang",
       summary: [
-        "Implemented advanced memory management and code optimization techniques, resulting in a reduction in application load time by 40% and a decrease in crashes by 25%. This significantly improved user experience and increased user retention by 20%.",
-        "I led a team of developers in building and integrating new features using Jetpack Android components such as LiveData and ViewModel. This enabled us to build scalable and maintainable applications, reducing the crash rate by 20% and speeding up the time to delivery of new features by 15%.",
-        "Integrated Google Pay for in-app purchases, resulting in a 35% increase in mobile transaction revenue. Additionally, implemented Firebase Analytics to gain insights into user behavior, enabling data-driven optimizations and a 30% increase in user retention.",
+        "Perusahaan yang bergerak di bidang solusi bisnis terintegrasi (Integrated Business Solution) dan pengembangan perangkat lunak, dengan fokus utama pada sistem ERP (Enterprise Resource Planning) modular berteknologi AI serta dasbor analitik real-time untuk berbagai sektor industri (manufaktur, ritel & distribusi, HRIS, manajemen proyek, dan SIMRS).",
+        "Menyediakan ekosistem layanan teknologi yang mencakup pengembangan website, sistem manajemen bisnis, konsultasi IT & manajemen, hingga pelatihan IT (qqltech.com).",
       ],
     },
     {
-      company: "Bankit",
-      position: "Mobile Developer",
-      startDate: "Feb 2017",
-      endDate: "May 2018",
+      company: "Matadewa Acrylic",
+      position: "Magang",
+      startDate: "Oktober 2022",
+      endDate: "Desember 2022",
       summary: [
-        "I designed and developed a mobile application using Flutter, allowing it to be deployed on both Android and iOS with a single codebase. This reduced development time by 50% and maintenance costs by 30%, facilitating a consistent user experience on both platforms.",
-        "I integrated biometric authentication and data encryption, significantly improving the security of user data. This implementation resulted in a 40% increase in user trust and a 25% reduction in unauthorized access attempts.",
+        "Usaha yang bergerak di bidang industri fabrikasi kustom, periklanan luar ruang, dan percetakan kreatif berbasis pengolahan material akrilik, logam, serta non-logam di Surabaya.",
+        "Melayani pembuatan reklame (neon box, huruf timbul, ACP), pemrosesan presisi (laser cutting, CNC router, grafir, print UV flatbed, sticker cutting), hingga produk kustom seperti plakat, piala, rak display, dan suvenir.",
       ],
     },
     {
-      company: "Driveer",
-      position: "Frontend Developer",
-      startDate: "Jun 2015",
-      endDate: "Oct 2016",
-      summary:
-        "Developed and integrated a real-time vehicle tracking system using WebSockets, improving accuracy and data update in the application. This functionality increased user satisfaction by 30% and reduced customer service inquiries by 25%.",
+      company: "Cortez Studio",
+      position: "Magang",
+      startDate: "September 2022",
+      endDate: "Oktober 2022",
+      summary: [
+        "Usaha yang bergerak di bidang industri jasa fotografi komersial dan dokumentasi studio.",
+        "Melayani pemotretan studio dengan latar belakang 3D maupun polos untuk berbagai kebutuhan acara, seperti wisuda, ulang tahun, foto keluarga, pre-wedding, hingga pernikahan.",
+      ],
     },
   ],
   projects: [
     {
-      name: "Spotifu Music",
-      summary: "A music streaming app that emulates Spotify's core features.",
-      linkPreview: "/",
-      linkSource: "https://github.com/immois/astro-zen",
-      image: "/spotifu.png",
+      name: "Bosbaut",
+      category: "website",
+      summary:
+        "Bos Baut (Hutomo Group ERP) adalah aplikasi web Enterprise Resource Planning (ERP) berskala enterprise yang mengintegrasikan seluruh operasional bisnis perusahaan dalam satu platform terpusat. Aplikasi ini mencakup enam modul utama—Setup & Administrasi, Purchasing & Subkontrak, Inventory/Gudang, Marketing & POS Kasir Ritel, Production/Manufaktur, serta Accounting & Pelaporan Keuangan—yang didukung oleh arsitektur komponen berbasis AG Grid, validasi form (VeeValidate & Zod), visualisasi data (Chart.js), diagram struktur organisasi interaktif (Vue Flow & Dagre), pemetaan lokasi (Leaflet), serta cetak dan ekspor PDF dokumen transaksi. Dari sisi pengalaman pengguna dan keamanan, sistem ini dilengkapi kontrol akses RBAC multi-responsibility, workflow approval bertingkat dengan notifikasi real-time, proteksi dirty form, AFK auto-logout lintas tab, dashboard dinamis per role, hingga navigasi cerdas menggunakan AI Chatbot dan pencarian menu berbasis suara (Voice Menu Search).",
+      image: "/bosbaut.png",
+      techStack: ["Vue 3", "TypeScript", "Tailwind CSS", "Express.js"],
     },
     {
-      name: "Shopp App",
-      summary: "An e-commerce platform that replicates Shopify's key features.",
-      linkPreview: "/",
-      linkSource: "https://github.com/immois/astro-zen",
-      image: "/shopify-clon.png",
+      name: "Bintang Lima Rice Mill (BLP)",
+      category: "website",
+      summary:
+        "Bintang Lima Rice Mill (BLP) — Sistem ERP Penggilingan Padi (SSOPO Admin) merupakan aplikasi Enterprise Resource Planning berbasis web untuk industri penggilingan padi (rice mill) yang dibangun menggunakan Laravel (PHP), Vue 3 (Composition API), Blade, Tailwind CSS, dan AG-Grid dengan arsitektur Single Page Application terintegrasi REST API. Sistem ini mendigitalisasi seluruh alur operasional pabrik dari hulu ke hilir, mencakup modul Pengaturan (manajemen hak akses, user, penomoran otomatis, armada kendaraan, dan operator), Pembelian (rencana pembelian, penerimaan gabah dengan pencatatan sortiran dan kadar air, pembelian bahan mentah maupun barang/jasa, faktur, dan retur), Produksi dua tahap (SPK & hasil produksi material/pengeringan dryer, SPK & hasil produksi lanjutan, uji lab harian, serta rendemen), Persediaan (stok multi-gudang dan dryer, transfer gudang/dryer, penyesuaian stok, dan stock opname), Penjualan (penentuan harga bertingkat, order penjualan, surat jalan, daftar muat truk dengan kontrol kapasitas, faktur penjualan, dan retur), hingga Keuangan & Aset Tetap (COA, kas/bank, pembayaran hutang, penerimaan piutang, memo jurnal, serta pengelolaan dan penyusutan aset).",
+      image: "/blp.jpg",
+      techStack: ["PHP & Laravel", "Vue 3", "Tailwind CSS"],
     },
     {
-      name: "ClonTagram",
-      summary: "A social network that replicates the features of Instagram",
-      linkPreview: "/",
-      linkSource: "https://github.com/immois/astro-zen",
-      image: "/clone-ig.png",
+      name: "Proyek Mobile 1",
+      category: "mobile",
+      summary:
+        "Slot proyek aplikasi Android pertama — siap diisi dengan judul, deskripsi, teknologi, dan tangkapan layar aplikasi Android Anda.",
+      techStack: ["Android"],
+    },
+    {
+      name: "Proyek Mobile 2",
+      category: "mobile",
+      summary:
+        "Slot proyek aplikasi Android kedua — siap diisi dengan detail dan pratinjau aplikasi Android yang pernah Anda kerjakan.",
+      techStack: ["Android"],
     },
   ],
   about: {
     description: `
-      Hi, I’m Alejandro Múnez, a passionate Mobile and Web Developer with a knack for crafting seamless digital experiences. With a strong background in both Android and iOS development, as well as front-end web technologies, I thrive in the intersection where creativity meets technology.
+      Hai, saya Muhammad Dwi Kurniawan, mahasiswa Teknik Informatika di Universitas 17 Agustus 1945 Surabaya dengan latar belakang pendidikan SMK Wachid Hasyim jurusan Multimedia. Saya memadukan keterampilan teknis kreatif—termasuk desain grafis menggunakan Canva dan Photoshop—dengan logika pemrograman, manajemen proyek, pemecahan masalah teknis, serta kerja sama tim.
 
-      Over the years, I’ve honed my skills in building robust, user-friendly applications that not only meet the needs of users but also push the boundaries of what’s possible. My projects range from innovative mobile applications to responsive web designs, all with a focus on performance, security, and scalability.
+      Selain di bidang teknologi dan multimedia, saya juga berpengalaman dalam operasional logistik dan administrasi serta mahir mengoperasikan perangkat lunak produktivitas seperti Microsoft Word dan Microsoft Excel (input data, formula dasar, dan pengolahan tabel) untuk mendukung efisiensi kerja. Dengan disiplin tinggi, saya terus bersemangat untuk berkembang di bidang teknologi dan administrasi.
     `,
-    image: "/alejandro-big.jpg",
+    image: "/dwi-big.png",
+  },
+  contact: {
+    title: "Punya Ide atau Proyek?",
+    subtitle: "Ceritakan kepada saya.",
+    description:
+      "Saya terbuka untuk proyek freelance, peluang kerja penuh waktu, maupun kolaborasi yang bermakna.",
+    email: "mdwikurniawan160126@gmail.com",
+    whatsapp: "6287785216067",
   },
 };
 
