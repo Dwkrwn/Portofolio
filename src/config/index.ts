@@ -82,11 +82,12 @@ export const SITE_CONTENT: SiteContent = {
       techStack: ["PHP & Laravel", "Vue 3", "Tailwind CSS"],
     },
     {
-      name: "Proyek Mobile 1",
+      name: "My MSC (MSC HRIS)",
       category: "mobile",
       summary:
-        "Slot proyek aplikasi Android pertama — siap diisi dengan judul, deskripsi, teknologi, dan tangkapan layar aplikasi Android Anda.",
-      techStack: ["Android"],
+        "My MSC (MSC HRIS) adalah aplikasi mobile HRIS berbasis Flutter yang saya kembangkan untuk mendigitalisasi kebutuhan administrasi SDM karyawan MSC dalam satu platform. Aplikasi ini mencakup autentikasi dan manajemen sesi pengguna, pengecekan pembaruan versi aplikasi, serta dashboard utama yang memuat informasi karyawan seperti saldo cuti dan pengumuman. Fitur intinya meliputi presensi check-in/check-out/istirahat berbasis lokasi secara real-time dengan validasi radius, foto selfie kamera depan, deteksi wajah (ML Kit), dan pencegahan fake GPS, lengkap dengan riwayat kehadiran. Selain itu, aplikasi menyediakan pengajuan dan pemantauan izin/cuti, perjalanan dinas (SPD) beserta realisasinya, akses slip gaji dalam bentuk PDF, perpanjangan kontrak, notifikasi aktivitas, logbook harian, unduh berkas/dokumen, hingga pengelolaan profil dan biodata karyawan. Untuk peran superadmin, tersedia alur persetujuan (approval) bertahap untuk memproses pengajuan seperti cuti, dinas, lembur, dan realisasi dinas, sehingga keseluruhan proses kehadiran hingga persetujuan administrasi karyawan dapat berjalan terintegrasi, terpantau, dan lebih efisien.",
+      image: "/msc-hris.jpg",
+      techStack: ["Flutter", "Dart"],
     },
     {
       name: "Proyek Mobile 2",
