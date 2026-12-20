@@ -43,6 +43,8 @@ export const SITE_CONTENT: SiteContent = {
       },
       { name: "Flutter", icon: "/icon_skills/flutter.png" },
       { name: "Dart", icon: "/icon_skills/dart.png" },
+      { name: "MySQL", icon: "/icon_skills/mysql.png" },
+      { name: "PostgreSQL", icon: "/icon_skills/postgresql.png" },
       { name: "Git", icon: "/icon_skills/git.png" },
       { name: "GitHub", icon: "/icon_skills/github.png", invertInDark: true },
       { name: "VS Code", icon: "/icon_skills/visual-studio-code.png" },
@@ -99,6 +101,30 @@ export const SITE_CONTENT: SiteContent = {
       techStack: ["PHP & Laravel", "Vue 3", "Tailwind CSS"],
     },
     {
+      name: "ERP MSC",
+      category: "website",
+      summary:
+        "ERP MSC adalah aplikasi web ERP berbasis Vue 3, Vite, Pinia, Vue Router, dan Tailwind CSS yang terintegrasi dengan REST API dinamis untuk mengelola operasional bisnis secara end-to-end. Sistem ini mencakup modul Setup (company, user/role/responsibility, menu, approval, format penomoran), Inventory (master gudang/item, stock adjustment, transform/bundle, stock opname, transfer warehouse & konfirmasi, peminjaman/pengembalian barang, laporan stok), Purchasing (PO, revisi/closing, penerimaan barang, purchase invoice/return, laporan), Impor (alur PO impor hingga barang masuk), Marketing/Sales dan E-Commerce (quotation, SO, approval, delivery order/surat jalan, sales invoice, faktur pajak, retur, laporan penjualan), Service After-Sales (penerimaan service, peminjaman part, service final, service keluar, invoice/nota service, hingga pengembalian barang & pelacakan status), Fixed Asset (siklus aset & depresiasi), serta Accounting (jurnal/kas-bank, hutang-piutang, rekonsiliasi, closing periode, laporan keuangan seperti GL, trial balance, laba rugi, neraca, dan PPN), dengan fitur lintas modul seperti RBAC, approval workflow, penomoran dokumen otomatis, cetak dokumen, validasi transaksi, dan ekspor laporan (Excel/PDF).",
+      image: "/erp-msc.png",
+      techStack: ["Vue 3", "Vite", "Pinia", "Vue Router", "Tailwind CSS"],
+    },
+    {
+      name: "Sistem Manajemen Minimarket",
+      category: "website",
+      summary:
+        "Proyek Sistem Manajemen Minimarket adalah aplikasi web terintegrasi yang membangun alur operasional toko dari hulu ke hilir, dengan backend Node.js/Express, Prisma, dan PostgreSQL/Supabase serta frontend Vue 3, TypeScript, Pinia, dan Vue Router. Sistem dimulai dari autentikasi dan RBAC untuk empat peran—Super Admin, Admin, Kasir, dan Gudang—lalu pengelolaan master data pengguna, menu, kategori/rak, satuan, item, supplier, dan katalog harga modal. Pengaturan ROP dan stok minimum memicu notifikasi serta Auto-PR otomatis saat stok menurun, yang kemudian dikonversi menjadi purchase order, dikirim, dan dilacak ke supplier. Alur pembelian dilanjutkan dengan penerimaan barang yang menambah stok Gudang, penanganan barang rusak dan retur, verifikasi tiga arah antara PO–penerimaan–retur untuk mengunci nilai invoice, serta pencatatan utang dan pembayaran. Stok Gudang lalu dimutasikan ke Rak, koreksi fisik dilakukan lewat stock opname, dan kasir melakukan checkout yang langsung menurunkan stok Rak serta mencatat omzet; penutupan shift menggunakan blind closing sehingga sistem sendiri yang menghitung ekspektasi kas dan selisihnya. Dashboard role-aware dan notifikasi merangkum seluruh aktivitas, sementara penjualan harian kembali memperbarui ROP dan memicu Auto-PR berikutnya. Dengan transaksi atomik, kartu stok, dan pembatasan akses per role, proyek ini menghadirkan siklus inventory–purchasing–POS yang konsisten, aman, dan siap digunakan untuk operasional minimarket.",
+      image: "/minimarket.png",
+      techStack: ["Vue 3", "TypeScript", "Express.js", "Prisma", "PostgreSQL"],
+    },
+    {
+      name: "CatatanKeu",
+      category: "website",
+      summary:
+        "CatatanKeu adalah aplikasi web pencatatan keuangan pribadi berbasis Vue 3 dan REST API Node.js/Express dengan database PostgreSQL yang membantu pengguna mengelola keuangan secara terstruktur dan aman melalui autentikasi akun (registrasi/login JWT). Aplikasi ini menyediakan fitur pengelolaan kategori pemasukan dan pengeluaran (kategori default maupun kustom), pencatatan transaksi dengan filter periode/tipe serta opsi pengaitan pengeluaran ke sumber budget pemasukan, perencanaan budget bulanan per kategori dengan indikator progres (terpakai/sisa) termasuk pembuatan transaksi pemasukan otomatis dari budget, serta dashboard ringkasan yang menampilkan total pemasukan, pengeluaran, saldo, dan rincian transaksi per kategori berdasarkan bulan dan tahun sehingga pengguna dapat memantau arus kas dan mengontrol anggaran dengan lebih mudah.",
+      image: "/catatankeu.png",
+      techStack: ["Vue 3", "Express.js", "PostgreSQL", "JWT"],
+    },
+    {
       name: "My MSC (MSC HRIS)",
       category: "mobile",
       summary:
@@ -107,11 +133,12 @@ export const SITE_CONTENT: SiteContent = {
       techStack: ["Flutter", "Dart"],
     },
     {
-      name: "Proyek Mobile 2",
+      name: "CatatanKeu",
       category: "mobile",
       summary:
-        "Slot proyek aplikasi Android kedua — siap diisi dengan detail dan pratinjau aplikasi Android yang pernah Anda kerjakan.",
-      techStack: ["Android"],
+        "CatatanKeu adalah aplikasi mobile Flutter untuk pencatatan keuangan pribadi yang membantu pengguna mengelola keuangan secara terstruktur melalui fitur autentikasi (registrasi, login, dan logout dengan sesi token aman), dashboard ringkasan yang menampilkan sapaan pengguna, pemilih periode bulan/tahun, total pemasukan–pengeluaran bulanan serta saldo keseluruhan, dan ringkasan pengeluaran/pemasukan per kategori; dilengkapi manajemen transaksi (tambah, lihat, filter berdasarkan tipe dan periode, edit, dan hapus) dengan dukungan pemilihan kategori, tanggal, sumber dana dari budget pemasukan, serta penanda transaksi otomatis yang dihasilkan dari budget, manajemen kategori pemasukan/pengeluaran, dan manajemen budget bulanan dengan indikator progres sisa/terpakai beserta perhitungan otomatis, sehingga pengguna dapat memantau arus kas, mengontrol anggaran, dan mengambil keputusan finansial dengan lebih mudah dalam satu aplikasi yang terintegrasi dengan REST API.",
+      image: "/catatankeu-mobile.jpg",
+      techStack: ["Flutter", "Dart", "REST API"],
     },
   ],
   about: {
@@ -120,7 +147,7 @@ export const SITE_CONTENT: SiteContent = {
 
       Pengalaman di bidang desain grafis (Canva dan Photoshop) membantu saya merancang antarmuka yang rapi dan nyaman digunakan, sementara pengalaman sebagai Software Developer mengasah kemampuan saya dalam membangun aplikasi web maupun Android yang responsif, skalabel, dan siap mendukung kebutuhan bisnis nyata—didukung manajemen proyek, pemecahan masalah teknis, serta kerja sama tim.
     `,
-    image: "/dwi-big.png",
+    image: "/foto mantap.jpeg",
   },
   contact: {
     title: "Punya Ide atau Proyek?",
